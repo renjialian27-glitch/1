@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shanghai Time Widget</title>
+  <style>
+    :root{
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+              "PingFang SC","Hiragino Sans GB","Microsoft YaHei", sans-serif;
+      --size: 48px;
+      --weight: 500;
+      --line: 1.15;
+      --rule: #d9d9d9;
+      --text: #111;
+    }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      background:#fff;
+      color:var(--text);
+      font-family:var(--font);
+      display:flex;
+      align-items:flex-start;
+      justify-content:flex-start;
+    }
+    .wrap{
+      width:100%;
+      padding:18px 16px 14px;
+      box-sizing:border-box;
+    }
+    .row{
+      font-size:var(--size);
+      font-weight:var(--weight);
+      line-height:var(--line);
+      letter-spacing:0.2px;
+      white-space:nowrap;
+    }
+    .rule{
+      height:1px;
+      background:var(--rule);
+      margin:10px 0 10px;
+      width:100%;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="row" id="line1">Time in Shanghai: --:--:--</div>
+    <div class="rule"></div>
+    <div class="row" id="line2">----</div>
+  </div>
+
+  <script>
+    const TZ = 'Asia/Shanghai';
+
+    function tick(){
+      const now = new Date();
+
+      const time = new Intl.DateTimeFormat('en-GB', {
+        timeZone: TZ,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).format(now);
+
+      const date = new Intl.DateTimeFormat('en-CA', {
+        timeZone: TZ,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(now);
+
+      document.getElementById('line1').textContent = `Time in Shanghai: ${time}`;
+      document.getElementById('line2').textContent = date;
+    }
+
+    tick();
+    setInterval(tick, 250);
+  </script>
+</body>
+</html>
